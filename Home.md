@@ -56,7 +56,7 @@ Or use `tox` to run the complete suite against the full set of build targets, or
 tests against a specific version of Python.
 
 ### License
-Distributed under the [MIT](https://github.com/meherett/pybytom/blob/master/LICENSE) license. See ``LICENSE`` for more information.
+Distributed under the [MIT](https://github.com/meherett/pybytom/blob/master/LICENSE) license. 
 
 ```text
 The MIT License (MIT)
