@@ -1,4 +1,4 @@
-> bytom.signature
+> pybytom.signature
 
 ```python
 #!/usr/bin/env python3
