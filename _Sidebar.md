@@ -1,9 +1,15 @@
 ## Overview
-[**Installation**](#installation) <br/>
+
+[**Installation**](#installation)
+
 [**Testing**](#testing)
+
 [**Quick start**]()
 
 ## API
-[**Signature**](/Signature) <br/>
-[**Wallet**](/Wallet) <br/>
-[**Utils**](/Utils) <br/>
+
+[**Signature**](/Signature)
+
+[**Wallet**](/Wallet)
+
+[**Utils**](/Utils)
