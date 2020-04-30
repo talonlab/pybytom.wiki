@@ -1,10 +1,10 @@
-# Overview
+## Overview
 
-[**Installation**](#installation)
+[**Installation**](https://github.com/meherett/pybytom/wiki#installation)
 
-[**Quick start**](#quick-start)
+[**Quick start**](https://github.com/meherett/pybytom/wiki#quick-start)
 
-# API
+## API
 
 [**Signature**](https://github.com/meherett/pybytom/wiki/Signature)
 
