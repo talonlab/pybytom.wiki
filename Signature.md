@@ -3,7 +3,7 @@
 
 ## Sign
 
-Sign message by private key.
+sign - Sign message by private key.
 
 > Parameter
 
@@ -24,7 +24,7 @@ Sign message by private key.
 
 ## Verify
 
-Verify signed message (signature) by public key.
+verify - Verify signed message (signature) by public key.
 
 > Parameter
 
