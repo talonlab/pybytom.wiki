@@ -1,8 +1,9 @@
-### Overview
+## Overview
 [**Installation**](#installation) <br/>
 [**Testing**](#testing)
 [**Quick start**]()
-### API
+
+## API
 [**Signature**](/Signature) <br/>
 [**Wallet**](/Wallet) <br/>
 [**Utils**](/Utils) <br/>
