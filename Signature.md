@@ -1,5 +1,3 @@
-# API
-
 - [Sign message](#sign)
 - [Verify signature](#verify)
 
