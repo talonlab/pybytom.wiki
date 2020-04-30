@@ -1,13 +1,13 @@
 ## Overview
 
-[**Installation**](https://github.com/meherett/pybytom/wiki#installation)
+### [**Installation**](https://github.com/meherett/pybytom/wiki#installation)
 
-[**Quick start**](https://github.com/meherett/pybytom/wiki#quick-start)
+### [**Quick Start**](https://github.com/meherett/pybytom/wiki/Quick-Start)
 
 ## API
 
-[**Signature**](https://github.com/meherett/pybytom/wiki/Signature)
+### [**Signature**](https://github.com/meherett/pybytom/wiki/Signature)
 
-[**Wallet**](https://github.com/meherett/pybytom/wiki/Wallet)
+### [**Wallet**](https://github.com/meherett/pybytom/wiki/Wallet)
 
-[**Utils**](https://github.com/meherett/pybytom/wiki/Utils)
+### [**Utils**](https://github.com/meherett/pybytom/wiki/Utils)
