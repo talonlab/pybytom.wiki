@@ -617,8 +617,8 @@ get_child_xprivate_key - Get bytom get child xprivate key.
 
 > Parameter
 
-**xprivate_key** (*str*) - Bytom xprivate key, **[required]**.
-**indexes** (*list*) - Bytom derivation indexes, **[default to INDEXES]**.
+**xprivate_key** (*str*) - Bytom xprivate key, **[required]**. <br/>
+**indexes** (*list*) - Bytom derivation indexes, **[default to INDEXES]**. <br/>
 **path** (*str*) -  Bytom derivation path, **[default to None]**.
 
 > Return
@@ -637,8 +637,8 @@ get_child_xpublic_key - Get bytom get child xpublic key.
 
 > Parameter
 
-**xpublic_key** (*str*) - Bytom xpublic key, **[required]**.
-**indexes** (*list*) - Bytom derivation indexes, **[default to INDEXES]**.
+**xpublic_key** (*str*) - Bytom xpublic key, **[required]**. <br/>
+**indexes** (*list*) - Bytom derivation indexes, **[default to INDEXES]**. <br/>
 **path** (*str*) -  Bytom derivation path, **[default to None]**.
 
 > Return
@@ -657,8 +657,8 @@ get_private_key - Get bytom private key from xprivate key. This is also the same
 
 > Parameter
 
-**xprivate_key** (*str*) - Bytom xprivate key, **[required]**.
-**indexes** (*list*) - Bytom derivation indexes, **[default to INDEXES]**.
+**xprivate_key** (*str*) - Bytom xprivate key, **[required]**. <br/>
+**indexes** (*list*) - Bytom derivation indexes, **[default to INDEXES]**. <br/>
 **path** (*str*) -  Bytom derivation path, **[default to None]**.
 
 > Return
@@ -677,8 +677,8 @@ get_public_key - Get bytom public key from xpublic key.
 
 > Parameter
 
-**xpublic_key** (*str*) - Bytom xpublic key, **[required]**.
-**indexes** (*list*) - Bytom derivation indexes, **[default to INDEXES]**.
+**xpublic_key** (*str*) - Bytom xpublic key, **[required]**. <br/>
+**indexes** (*list*) - Bytom derivation indexes, **[default to INDEXES]**. <br/>
 **path** (*str*) -  Bytom derivation path, **[default to None]**.
 
 > Return
@@ -715,7 +715,7 @@ get_address - Get bytom address from program.
 
 > Parameter
 
-**program** (*str*) - Bytom control program, **[required]**.
+**program** (*str*) - Bytom control program, **[required]**. <br/>
 **network** (*str*) - Bytom network, **[default to solonet]**.
 
 > Return
