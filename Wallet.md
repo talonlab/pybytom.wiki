@@ -653,7 +653,7 @@ get_child_xpublic_key - Get bytom get child xpublic key.
 
 ## Get private key
 
-get_private_key - Get bytom private key from xprivate key. This is also the same with get_child_xprivate_key function.
+get_private_key - Get bytom private key from xprivate key and this is also the same with `get_child_xprivate_key` function.
 
 > Parameter
 
