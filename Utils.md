@@ -5,7 +5,7 @@
 
 ## Generate entropy
 
-generate_entropy - Generate entropy hex string.
+`generate_entropy()` - Generate entropy hex string.
 
 > Parameter
 
@@ -23,7 +23,7 @@ generate_entropy - Generate entropy hex string.
 
 ## Generate mnemonic
 
-generate_mnemonic - Generate 12 word mnemonic.
+`generate_mnemonic()` - Generate 12 word mnemonic.
 
 > Parameter
 
@@ -42,7 +42,7 @@ generate_mnemonic - Generate 12 word mnemonic.
 
 ## Check mnemonic
 
-check_mnemonic - Check 12 word mnemonic.
+`check_mnemonic()` - Check 12 word mnemonic.
 
 > Parameter
 
@@ -61,7 +61,7 @@ True
 
 ## Get mnemonic language
 
-get_mnemonic_language - Get mnemonic language.
+`get_mnemonic_language()` - Get mnemonic language.
 
 > Parameter
 

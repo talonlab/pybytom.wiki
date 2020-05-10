@@ -61,7 +61,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 ## Initialize wallet from entropy
 
-from_entropy - Get bytom wallet from entropy.
+`from_entropy()` - Get bytom wallet from entropy.
 
 > Parameter
 
@@ -82,7 +82,7 @@ from_entropy - Get bytom wallet from entropy.
 
 ## Initialize wallet from mnemonic
 
-from_mnemonic - Get bytom wallet from mnemonic.
+`from_mnemonic()` - Get bytom wallet from mnemonic.
 
 > Parameter
 
@@ -103,7 +103,7 @@ from_mnemonic - Get bytom wallet from mnemonic.
 
 ## Initialize wallet from seed
 
-from_seed - Get bytom wallet from seed.
+`from_seed()` - Get bytom wallet from seed.
 
 > Parameter
 
@@ -122,7 +122,7 @@ from_seed - Get bytom wallet from seed.
 
 ## Initialize wallet from xprivate_key
 
-from_xprivate_key - Get bytom wallet from xprivate key.
+`from_xprivate_key()` - Get bytom wallet from xprivate key.
 
 > Parameter
 
@@ -141,7 +141,7 @@ from_xprivate_key - Get bytom wallet from xprivate key.
 
 ## Drive wallet from indexes
 
-from_indexes - Drive bytom wallet from indexes.
+`from_indexes()` - Drive bytom wallet from indexes.
 
 > Parameter
 
@@ -161,7 +161,7 @@ from_indexes - Drive bytom wallet from indexes.
 
 ## Drive wallet from index
 
-from_index - Drive bytom wallet from index.
+`from_index()` - Drive bytom wallet from index.
 
 > Parameter
 
@@ -186,7 +186,7 @@ from_index - Drive bytom wallet from index.
 
 ## Drive wallet from path
 
-from_path - Drive bytom wallet from path.
+`from_path()` - Drive bytom wallet from path.
 
 > Parameter
 
@@ -206,7 +206,7 @@ from_path - Drive bytom wallet from path.
 
 ## Get entropy
 
-entropy - Get wallet entropy.
+`entropy()` - Get wallet entropy.
 
 > Return
 
@@ -222,7 +222,7 @@ entropy - Get wallet entropy.
 
 ## Get mnemonic
 
-mnemonic - Get wallet mnemonic.
+`mnemonic()` - Get wallet mnemonic.
 
 > Return
 
@@ -238,7 +238,7 @@ mnemonic - Get wallet mnemonic.
 
 ## Get passphrase
 
-passphrase - Get wallet secret password/passphrase.
+`passphrase()` - Get wallet secret password/passphrase.
 
 > Return
 
@@ -254,7 +254,7 @@ passphrase - Get wallet secret password/passphrase.
 
 ## Get language
 
-language - Get wallet mnemonic language.
+`language()` - Get wallet mnemonic language.
 
 > Return
 
@@ -270,7 +270,7 @@ language - Get wallet mnemonic language.
 
 ## Get seed
 
-seed - Get wallet mnemonic seed.
+`seed()` - Get wallet mnemonic seed.
 
 > Return
 
@@ -286,7 +286,7 @@ seed - Get wallet mnemonic seed.
 
 ## Get bytom xprivate key
 
-xprivate_key - Get bytom wallet xprivate key.
+`xprivate_key()` - Get bytom wallet xprivate key.
 
 > Return
 
@@ -302,7 +302,7 @@ xprivate_key - Get bytom wallet xprivate key.
 
 ## Get bytom xpublic key
 
-xpublic_key - Get bytom wallet xpublic key.
+`xpublic_key()` - Get bytom wallet xpublic key.
 
 > Return
 
@@ -318,7 +318,7 @@ xpublic_key - Get bytom wallet xpublic key.
 
 ## Get bytom expand xprivate key
 
-expand_xprivate_key - Get bytom wallet expand xprivate key.
+`expand_xprivate_key()` - Get bytom wallet expand xprivate key.
 
 > Return
 
@@ -334,7 +334,7 @@ expand_xprivate_key - Get bytom wallet expand xprivate key.
 
 ## Get bytom child xprivate key
 
-child_xprivate_key - Get bytom wallet child xprivate key.
+`child_xprivate_key()` - Get bytom wallet child xprivate key.
 
 > Return
 
@@ -351,7 +351,7 @@ child_xprivate_key - Get bytom wallet child xprivate key.
 
 ## Get bytom child xpublic key
 
-child_xpublic_key - Get bytom wallet child xpublic key.
+`child_xpublic_key()` - Get bytom wallet child xpublic key.
 
 > Return
 
@@ -368,7 +368,7 @@ child_xpublic_key - Get bytom wallet child xpublic key.
 
 ## Get bytom private key
 
-private_key - Get bytom wallet private key.
+`private_key()` - Get bytom wallet private key.
 
 > Return
 
@@ -385,7 +385,7 @@ private_key - Get bytom wallet private key.
 
 ## Get bytom public key
 
-public_key - Get bytom wallet public key.
+`public_key()` - Get bytom wallet public key.
 
 > Return
 
@@ -402,7 +402,7 @@ public_key - Get bytom wallet public key.
 
 ## Get bytom derivation indexes
 
-indexes - Get bytom wallet derivation indexes.
+`indexes()` - Get bytom wallet derivation indexes.
 
 > Return
 
@@ -419,7 +419,7 @@ indexes - Get bytom wallet derivation indexes.
 
 ## Get bytom derivation path
 
-path - Get bytom wallet derivation path.
+`path()` - Get bytom wallet derivation path.
 
 > Return
 
@@ -436,7 +436,7 @@ path - Get bytom wallet derivation path.
 
 ## Get bytom control program
 
-program - Get bytom wallet control program.
+`program()` - Get bytom wallet control program.
 
 > Return
 
@@ -453,7 +453,7 @@ program - Get bytom wallet control program.
 
 ## Get bytom address
 
-address - Get bytom wallet address.
+`address()` - Get bytom wallet address.
 
 > Parameter
 
@@ -474,7 +474,7 @@ address - Get bytom wallet address.
 
 ## Sign message 
 
-sign - Sign message data by private key.
+`sign()` - Sign message data by private key.
 
 > Parameter
 
@@ -496,7 +496,7 @@ sign - Sign message data by private key.
 
 ## Verify signature
 
-verify - Verify signature by public key.
+`verify()` - Verify signature by public key.
 
 > Parameter
 
@@ -520,7 +520,7 @@ True
 
 ## Get all bytom wallet info's
 
-dumps - Get bytom all wallet information's.
+`dumps()` - Get bytom all wallet information's.
 
 > Return
 
@@ -541,7 +541,7 @@ dumps - Get bytom all wallet information's.
 
 ## Get xpublic key 
 
-get_xpublic_key - Get bytom xpublic key from xprivate key.
+`get_xpublic_key()` - Get bytom xpublic key from xprivate key.
 
 > Parameter
 
@@ -559,7 +559,7 @@ get_xpublic_key - Get bytom xpublic key from xprivate key.
 
 ## Get expand xprivate key
 
-get_expand_xprivate_key - Get bytom expand xprivate key from xprivate key.
+`get_expand_xprivate_key()` - Get bytom expand xprivate key from xprivate key.
 
 > Parameter
 
@@ -577,7 +577,7 @@ get_expand_xprivate_key - Get bytom expand xprivate key from xprivate key.
 
 ## Change indexes to path
 
-indexes_to_path - Change derivation indexes to path.
+`indexes_to_path()` - Change derivation indexes to path.
 
 > Parameter
 
@@ -595,7 +595,7 @@ indexes_to_path - Change derivation indexes to path.
 
 ## Change path to indexes
 
-path_to_indexes - Change derivation path to indexes.
+`path_to_indexes()` - Change derivation path to indexes.
 
 > Parameter
 
@@ -613,7 +613,7 @@ path_to_indexes - Change derivation path to indexes.
 
 ## Get child xprivate key
 
-get_child_xprivate_key - Get bytom get child xprivate key.
+`get_child_xprivate_key()` - Get bytom get child xprivate key.
 
 > Parameter
 
@@ -633,7 +633,7 @@ get_child_xprivate_key - Get bytom get child xprivate key.
 
 ## Get child xpublic key
 
-get_child_xpublic_key - Get bytom get child xpublic key.
+`get_child_xpublic_key()` - Get bytom get child xpublic key.
 
 > Parameter
 
@@ -653,7 +653,7 @@ get_child_xpublic_key - Get bytom get child xpublic key.
 
 ## Get private key
 
-get_private_key - Get bytom private key from xprivate key and this is also the same with `get_child_xprivate_key` function.
+`get_private_key()` - Get bytom private key from xprivate key and this is also the same with `get_child_xprivate_key` function.
 
 > Parameter
 
@@ -673,7 +673,7 @@ get_private_key - Get bytom private key from xprivate key and this is also the s
 
 ## Get public key
 
-get_public_key - Get bytom public key from xpublic key.
+`get_public_key()` - Get bytom public key from xpublic key.
 
 > Parameter
 
@@ -693,7 +693,7 @@ get_public_key - Get bytom public key from xpublic key.
 
 ## Get program
 
-get_program - Get bytom control program from public key.
+`get_program()` - Get bytom control program from public key.
 
 > Parameter
 
@@ -711,7 +711,7 @@ get_program - Get bytom control program from public key.
 
 ## Get address
 
-get_address - Get bytom address from program.
+`get_address()` - Get bytom address from program.
 
 > Parameter
 
