@@ -6,6 +6,7 @@
   - [Drive wallet from indexes](#drive-wallet-from-indexes)
   - [Drive wallet from index](#drive-wallet-from-index)
   - [Drive wallet from path](#drive-wallet-from-path)
+  - [Clean wallet derivation](#clean-wallet-derivation)
   - [Get entropy](#get-entropy)
   - [Get mnemonic](#get-mnemonic)
   - [Get passphrase](#get-passphrase)
@@ -202,6 +203,30 @@ Bytom has only three networks mainnet, solonet and testnet.
 >>> wallet.from_mnemonic(mnemonic="舒 使 系 款 株 擾 麼 鄉 狗 振 誤 謀", passphrase="Hello Meheret!")
 >>> wallet.from_path("m/44/153/1/0/1")
 <pybytom.wallet.wallet.Wallet object at 0x040DA268>
+```
+
+## Clean wallet derivation
+
+`clean_derivation()` - Clean wallet derivation indexes/path.
+
+> Return
+
+**wallet** (*Wallet*) - Bytom wallet class instance.
+
+```python
+>>> from pybytom.wallet import Wallet
+>>> wallet = Wallet(network="mainnet")
+>>> wallet.from_mnemonic(mnemonic="舒 使 系 款 株 擾 麼 鄉 狗 振 誤 謀", passphrase="Hello Meheret!")
+>>> wallet.from_path("m/44/153/1/0/1")
+>>> wallet.indexes()
+["2c000000", "99000000", "01000000", "00000000", "01000000"]
+>>> wallet.path()
+"m/44/153/1/0/1"
+>>> wallet.clean_derivation()
+>>> wallet.indexes()
+[]
+>>> wallet.path()
+None
 ```
 
 ## Get entropy
