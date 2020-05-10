@@ -13,7 +13,7 @@ $ pip install pybytom
 Or clone it locally, and run:
 
 ```
-$ pip install -e . -r requirements.txt
+$ pip install -e .[tests] -r requirements.txt
 ```
 
 ### Testing
