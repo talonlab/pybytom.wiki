@@ -10,7 +10,7 @@
 **private_key** (*str*) - bytom private key. **[required]** <br/>
 **message** (*str*) - message data. **[required]**
 
-> Return
+> Return 
 
 **signature** (*str*) - signed message data.
 
