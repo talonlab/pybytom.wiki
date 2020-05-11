@@ -10,4 +10,6 @@
 
 [**Wallet**](https://github.com/meherett/pybytom/wiki/Wallet)
 
+[**Wallet Tools**](https://github.com/meherett/pybytom/wiki/Wallet#wallet-tools)
+
 [**Utils**](https://github.com/meherett/pybytom/wiki/Utils)
