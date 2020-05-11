@@ -678,7 +678,7 @@ True
 
 ## Get private key
 
-`get_private_key()` - Get bytom private key from xprivate key and this is also the same with `get_child_xprivate_key` function.
+`get_private_key()` - Get bytom private key from xprivate key and this is also the same with `get_child_xprivate_key()` function.
 
 > Parameter
 
