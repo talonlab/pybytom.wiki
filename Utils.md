@@ -3,7 +3,7 @@
 - [Check mnemonic](#generate-mnemonic)
 - [Get mnemonic language](#get-mnemonic-language)
 
-## Generate entropy
+## Generate entropy 
 
 `generate_entropy()` - Generate entropy hex string.
 
