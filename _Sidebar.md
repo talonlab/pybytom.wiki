@@ -6,10 +6,10 @@
 
 ## API
 
-[**Signature**](https://github.com/meherett/pybytom/wiki/Signature)
-
 [**Wallet**](https://github.com/meherett/pybytom/wiki/Wallet)
 
 [**Wallet Tools**](https://github.com/meherett/pybytom/wiki/Wallet#wallet-tools)
+
+[**Signature**](https://github.com/meherett/pybytom/wiki/Signature)
 
 [**Utils**](https://github.com/meherett/pybytom/wiki/Utils)
