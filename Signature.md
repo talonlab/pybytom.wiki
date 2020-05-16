@@ -1,7 +1,7 @@
-- [Sign message](#sign)
-- [Verify signature](#verify)
+- [Sign message](#sign-message)
+- [Verify signature](#verify-signature)
 
-## Sign
+## Sign message
 
 `sign()` - Sign message by private key.
 
@@ -22,7 +22,7 @@
 "f6624fea84fadccbc1bc72dc384f662468e271c4e32d846bc0a1524470549992c8ffcc3ca43891a30de4235392b0868c506ed254f0f77cc1f2b9c1a2385ddb05"
 ```
 
-## Verify
+## Verify signature
 
 `verify()` - Verify signed message (signature) by public key.
 
