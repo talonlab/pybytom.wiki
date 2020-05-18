@@ -188,7 +188,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 >>> transaction.build_transaction("f0ed6ddd-9d6b-49fd-8866-a52d1083a13b", inputs=[...], outputs=[...])
 >>> transaction.unsigned_datas()
 [{'datas': ['a7ba7ffd969e4150b36ea9f1f861d53c6f69226a3519023899d27bf1f85be3d9'], 'public_key': '91ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e2', 'network': 'mainnet', 'path': 'm/44/153/1/0/1'}, {'datas': ['0dbf0e408099017711a941d9a9899541afa64eb31a7118815d37e6d603b7c329'], 'public_key': '91ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e2', 'network': 'mainnet', 'path': 'm/44/153/1/0/1'}]
->>> transaction.sign("3842e3fa2af2a687e7fd67655e7a02e85bbb4ca378d4338ff590dedc7ddff447797e1e781190835138c2d1a96d0e654b625a4c019cbc64f71100be7ad1b8d4ed")
+>>> transaction.sign(xprivate_key="3842e3fa2af2a687e7fd67655e7a02e85bbb4ca378d4338ff590dedc7ddff447797e1e781190835138c2d1a96d0e654b625a4c019cbc64f71100be7ad1b8d4ed")
 >>> transaction.signatures()
 [[...], ...]
 ```
@@ -199,7 +199,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 > Return
 
-**unsigned_datas** (*dict*) - Bytom transaction unsigned datas.
+**signatures** (*list*) - Bytom signed transaction datas.
 
 ```python
 >>> from pybytom.transaction import Transaction
@@ -213,9 +213,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 > pybytom.transaction.NormalTransaction
 
-```
-Bytom has only three networks mainnet, solonet and testnet.
-```
+It inherited `Transaction()` class, but `build_transaction` function is different.
 
 > Parameter
 
@@ -238,7 +236,8 @@ Bytom has only three networks mainnet, solonet and testnet.
 > Parameter
 
 **guid** (*str*) - Bytom sender blockcenter guid, **[required]**. <br/>
-**recipients** (*dict*) - Recipients Bytom address and amount, **[required]**. <br/>
+**recipients** (*dict*) - Recipients Bytom address and amount, **[required]**.
+
 - ``key`` (*str*) Bytom address, **[required]**.
 - ``value`` (*list*) Bytom amount, **[required]**.
 
@@ -261,7 +260,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 > pybytom.transaction.AdvancedTransaction
 
-This is also the same with Transaction class, but when you are building transaction it check the parameters.
+It inherited `Transaction()` class and this is also the same with Transaction class, but when you are building transaction it check the agreements not use kwargs.
 
 > Parameter
 
@@ -329,7 +328,7 @@ This is also the same with Transaction class, but when you are building transact
 
 > Parameter
 
-**utxo** (*str*) - Bytom unspent transaction output id/hash., **[required]**. <br/>
+**utxo** (*str*) - Bytom unspent transaction output id/hash, **[required]**. <br/>
 
 > Return
 
@@ -347,8 +346,8 @@ This is also the same with Transaction class, but when you are building transact
 
 > Parameter
 
-**amount** (*int*) - Bytom amount., **[required]**. <br/>
-**asset** (*str*) - Bytom asset., **[required]**. <br/>
+**amount** (*int*) - Bytom amount, **[required]**. <br/>
+**asset** (*str*) - Bytom asset, **[required]**. <br/>
 
 > Return
 
@@ -366,9 +365,9 @@ This is also the same with Transaction class, but when you are building transact
 
 > Parameter
 
-**account** (*str*) - Bytom account., **[required]**. <br/>
-**amount** (*int*) - Bytom amount., **[required]**. <br/>
-**asset** (*str*) - Bytom asset., **[required]**. <br/>
+**account** (*str*) - Bytom account, **[required]**. <br/>
+**amount** (*int*) - Bytom amount, **[required]**. <br/>
+**asset** (*str*) - Bytom asset, **[required]**. <br/>
 
 > Return
 
@@ -386,9 +385,9 @@ This is also the same with Transaction class, but when you are building transact
 
 > Parameter
 
-**amount** (*int*) - Bytom amount., **[required]**. <br/>
-**address** (*str*) - Bytom address., **[required]**. <br/>
-**value** (*str*) - Data value., **[default to `None`]**. <br/>
+**amount** (*int*) - Bytom amount, **[required]**. <br/>
+**address** (*str*) - Bytom address, **[required]**. <br/>
+**value** (*str*) - Data value, **[default to `None`]**. <br/>
 
 > Return
 
@@ -406,8 +405,8 @@ This is also the same with Transaction class, but when you are building transact
 
 > Parameter
 
-**amount** (*int*) - Bytom amount., **[required]**. <br/>
-**asset** (*str*) - Bytom asset., **[required]**. <br/>
+**amount** (*int*) - Bytom amount, **[required]**. <br/>
+**asset** (*str*) - Bytom asset, **[required]**. <br/>
 **control_program** (*str*) - Bytom control program., **[required]**.
 
 > Return
@@ -426,9 +425,9 @@ This is also the same with Transaction class, but when you are building transact
 
 > Parameter
 
-**amount** (*int*) - Bytom amount., **[required]**. <br/>
-**asset** (*str*) - Bytom asset., **[required]**. <br/>
-**address** (*str*) - Bytom address., **[required]**.
+**amount** (*int*) - Bytom amount, **[required]**. <br/>
+**asset** (*str*) - Bytom asset, **[required]**. <br/>
+**address** (*str*) - Bytom address, **[required]**.
 
 > Return
 
