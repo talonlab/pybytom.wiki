@@ -260,7 +260,7 @@ It inherited `Transaction()` class, but `build_transaction` function is differen
 
 > pybytom.transaction.AdvancedTransaction
 
-It inherited `Transaction()` class and this is also the same with Transaction class, but when you are building transaction it check the agreements not use kwargs.
+It inherited `Transaction()` class and this is also the same with Transaction class, but when you are building transaction it checks the agreements ant not use kwargs.
 
 > Parameter
 
