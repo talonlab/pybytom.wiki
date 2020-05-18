@@ -1,7 +1,7 @@
 - [Get Bytom balance](#get-bytom-balance)
 - [Create account in blockcenter](#create-account-in-blockcenter)
 - [Get list of address](#get-list-of-address)
-- [Build transaction in blockcenter](#build-transaction-in-blockcenter)
+- [Build Bytom transaction](#build-bytom-transaction)
 - [Get transaction from blockcenter](#get-transaction-from-blockcenter)
 - [Submit transaction raw](#submit-transaction-raw)
 - [Decode transaction raw](#decode-transaction-raw)
@@ -12,10 +12,10 @@
 
 > Parameter
 
-**address** (*str*) - Bytom address, **[required]** <br/>
-**asset** (*str*) - Bytom asset, **[default to `BTM asset`]** </br>
-**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
-**timeout** (*int*) - Request timeout, **[default to `60`]**
+**address** (*str*) - Bytom address, **[required]**. <br/>
+**asset** (*str*) - Bytom asset, **[default to `BTM asset`]**. <br/>
+**network** (*str*) - Bytom network, **[default to `solonet`]**. <br/>
+**timeout** (*int*) - Request timeout, **[default to `60`]**.
 
 > Return 
 
@@ -33,11 +33,11 @@
 
 > Parameter
 
-**xpublic_key** (*str*) - Bytom xpublic key, **[required]** <br/>
-**label** (*str*) - label address, **[default to `1st address`]** </br>
-**email** (*str*) - email address, **[default to `None`]** </br>
-**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
-**timeout** (*int*) - Request timeout, **[default to `60`]**
+**xpublic_key** (*str*) - Bytom xpublic key, **[required]**. <br/>
+**label** (*str*) - label address, **[default to `1st address`]**. <br/>
+**email** (*str*) - email address, **[default to `None`]**. <br/>
+**network** (*str*) - Bytom network, **[default to `solonet`]**. <br/>
+**timeout** (*int*) - Request timeout, **[default to `60`]**.
 
 > Return 
 
@@ -55,10 +55,10 @@
 
 > Parameter
 
-**guid** (*str*) - Blockcenter guid, **[required]** <br/>
-**limit** (*int*) - limit, **[default to `10`]** </br>
-**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
-**timeout** (*int*) - Request timeout, **[default to `60`]**
+**guid** (*str*) - Blockcenter guid, **[required]**. <br/>
+**limit** (*int*) - limit, **[default to `10`]**. <br/>
+**network** (*str*) - Bytom network, **[default to `solonet`]**. <br/>
+**timeout** (*int*) - Request timeout, **[default to `60`]**.
 
 > Return 
 
@@ -70,15 +70,15 @@
 [{"guid": "f0ed6ddd-9d6b-49fd-8866-a52d1083a13b", "address": "bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7", "label": "1st address", "balances": [{"asset": "f37dea62efd2965174b84bbb59a0bd0a671cf5fb2857303ffd77c1b482b84bdf", "balance": "100000000000", "total_received": "100000000000", "total_sent": "0", "decimals": 8, "alias": "Asset", "icon": "", "name": "f37dea62efd2965174b84bbb59a0bd0a671cf5fb2857303ffd77c1b482b84bdf", "symbol": "Asset", "in_usd": "0.00", "in_cny": "0.00", "in_btc": "0.000000"}, {"asset": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "balance": "2450000000", "total_received": "4950000000", "total_sent": "2500000000", "decimals": 8, "alias": "btm", "icon": "", "name": "BTM", "symbol": "BTM", "in_usd": "2.90", "in_cny": "20.58", "in_btc": "0.000283"}]}]
 ```
 
-## Build transaction in blockcenter
+## Build Bytom transaction
 
 `build_transaction()` - Build Bytom transaction in blockcenter.
 
 > Parameter
 
-**transaction** (*dict*) - Bytom transaction, **[required]** <br/>
-**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
-**timeout** (*int*) - Request timeout, **[default to `60`]**
+**transaction** (*dict*) - Bytom transaction, **[required]**. <br/>
+**network** (*str*) - Bytom network, **[default to `solonet`]**. <br/>
+**timeout** (*int*) - Request timeout, **[default to `60`]**.
 
 > Return 
 
@@ -96,9 +96,9 @@
 
 > Parameter
 
-**transaction_id** (*str*) - Bytom transaction id, **[required]** <br/>
-**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
-**timeout** (*int*) - Request timeout, **[default to `60`]**
+**transaction_id** (*str*) - Bytom transaction id, **[required]**. <br/>
+**network** (*str*) - Bytom network, **[default to `solonet`]**. <br/>
+**timeout** (*int*) - Request timeout, **[default to `60`]**.
 
 > Return 
 
@@ -116,12 +116,12 @@
 
 > Parameter
 
-**guid** (*str*) - Bytom blockcenter guid, **[required]** <br/>
-**transaction_raw** (*str*) - Bytom transaction raw, **[required]** <br/>
-**signatures** (*str*) - Bytom signed datas, **[required]** <br/>
-**memo** (*str*) - memo, **[default to `mock`]** </br>
-**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
-**timeout** (*int*) - Request timeout, **[default to `60`]**
+**guid** (*str*) - Bytom blockcenter guid, **[required]**. <br/>
+**transaction_raw** (*str*) - Bytom transaction raw, **[required]**. <br/>
+**signatures** (*str*) - Bytom signed datas, **[required]**. <br/>
+**memo** (*str*) - memo, **[default to `mock`]**. <br/>
+**network** (*str*) - Bytom network, **[default to `solonet`]**. <br/>
+**timeout** (*int*) - Request timeout, **[default to `60`]**.
 
 > Return 
 
@@ -139,9 +139,9 @@
 
 > Parameter
 
-**transaction_raw** (*str*) - Bytom transaction raw, **[required]** <br/>
-**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
-**timeout** (*int*) - Request timeout, **[default to `60`]**
+**transaction_raw** (*str*) - Bytom transaction raw, **[required]**. <br/>
+**network** (*str*) - Bytom network, **[default to `solonet`]**. <br/>
+**timeout** (*int*) - Request timeout, **[default to `60`]**.
 
 > Return 
 
