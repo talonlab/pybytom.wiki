@@ -1,1 +1,154 @@
-3
+- [Get Bytom balance](#get-bytom-balance)
+- [Create account in blockcenter](#create-account-in-blockcenter)
+- [Get list of address](#get-list-of-address)
+- [Build transaction in blockcenter](#build-transaction-in-blockcenter)
+- [Get transaction from blockcenter](#get-transaction-from-blockcenter)
+- [Submit transaction raw](#submit-transaction-raw)
+- [Decode transaction raw](#decode-transaction-raw)
+
+## Get Bytom balance
+
+`get_balance()` - Get Bytom balance.
+
+> Parameter
+
+**address** (*str*) - Bytom address, **[required]** <br/>
+**asset** (*str*) - Bytom asset, **[default to `BTM asset`]** </br>
+**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
+**timeout** (*int*) - Request timeout, **[default to `60`]**
+
+> Return 
+
+**balance** (*int*) - Bytom asset balance.
+
+```python
+>>> from pybytom.rpc import get_balance
+>>> get_balance("bm1qzx7pjr6whcaxmh9u0thkjuavf2ynk3zkgshhle", "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "mainnet")
+2580000000
+```
+
+## Create account in blockcenter
+
+`account_create()` - Create account in blockcenter.
+
+> Parameter
+
+**xpublic_key** (*str*) - Bytom xpublic key, **[required]** <br/>
+**label** (*str*) - label address, **[default to `1st address`]** </br>
+**email** (*str*) - email address, **[default to `None`]** </br>
+**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
+**timeout** (*int*) - Request timeout, **[default to `60`]**
+
+> Return 
+
+**account** (*dict*) - Bytom blockcenter guid, address and label.
+
+```python
+>>> from pybytom.rpc import account_create
+>>> account_create(xpublic_key, "mainnet")
+{"guid": "f0ed6ddd-9d6b-49fd-8866-a52d1083a13b", "address": "bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7", "label": "1st address"}
+```
+
+## Get list of address
+
+`list_address()` - Get list address from blockcenter.
+
+> Parameter
+
+**guid** (*str*) - Blockcenter guid, **[required]** <br/>
+**limit** (*int*) - limit, **[default to `10`]** </br>
+**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
+**timeout** (*int*) - Request timeout, **[default to `60`]**
+
+> Return 
+
+**addresses** (*list*) - Bytom blockcenter list of addresses.
+
+```python
+>>> from pybytom.rpc import list_address
+>>> list_address(guid, 5 "mainnet")
+[{"guid": "f0ed6ddd-9d6b-49fd-8866-a52d1083a13b", "address": "bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7", "label": "1st address", "balances": [{"asset": "f37dea62efd2965174b84bbb59a0bd0a671cf5fb2857303ffd77c1b482b84bdf", "balance": "100000000000", "total_received": "100000000000", "total_sent": "0", "decimals": 8, "alias": "Asset", "icon": "", "name": "f37dea62efd2965174b84bbb59a0bd0a671cf5fb2857303ffd77c1b482b84bdf", "symbol": "Asset", "in_usd": "0.00", "in_cny": "0.00", "in_btc": "0.000000"}, {"asset": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "balance": "2450000000", "total_received": "4950000000", "total_sent": "2500000000", "decimals": 8, "alias": "btm", "icon": "", "name": "BTM", "symbol": "BTM", "in_usd": "2.90", "in_cny": "20.58", "in_btc": "0.000283"}]}]
+```
+
+## Build transaction in blockcenter
+
+`build_transaction()` - Build Bytom transaction in blockcenter.
+
+> Parameter
+
+**transaction** (*dict*) - Bytom transaction, **[required]** <br/>
+**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
+**timeout** (*int*) - Request timeout, **[default to `60`]**
+
+> Return 
+
+**transaction** (*dict*) - Bytom built transaction.
+
+```python
+>>> from pybytom.rpc import build_transaction
+>>> build_transaction(transaction, "mainnet")
+{"transaction": {"hash": "2993414225f65390220730d0c1a356c14e91bca76db112d37366df93e364a492", "status_fail": false, "size": 379, "submission_timestamp": 0, "memo": "", "inputs": [{"script": "00142cda4f99ea8112e6fa61cdd26157ed6dc408332a", "address": "bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7", "asset": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "amount": 2450000000, "type": "spend"}], "outputs": [{"utransactiono_id": "5edccebe497893c289121f9e365fdeb34c97008b9eb5a9960fe9541e7923aabc", "script": "01642091ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e220ac13c0bb1445423a641754182d53f0677cd4351a0e743e6f10b35122c3d7ea01202b9a5949f5546f63a253e41cda6bffdedb527288a7e24ed953f5c2680c70d6ff741f547a6416000000557aa888537a7cae7cac631f000000537acd9f6972ae7cac00c0", "address": "smart contract", "asset": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "amount": 1000, "type": "control"}, {"utransactiono_id": "f8cfbb692db1963be88b09c314adcc9e19d91c6c019aa556fb7cb76ba8ffa1fa", "script": "00142cda4f99ea8112e6fa61cdd26157ed6dc408332a", "address": "bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7", "asset": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "amount": 2439999000, "type": "control"}], "fee": 10000000, "balances": [{"asset": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "amount": "-10001000"}], "types": ["ordinary"]}, "raw_transaction": "070100010160015e7f2d7ecec3f61d30d0b2968973a3ac8448f0599ea20dce883b48c903c4d6e87fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8091a0900901011600142cda4f99ea8112e6fa61cdd26157ed6dc408332a22012091ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e20201ad01ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe80701880101642091ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e220ac13c0bb1445423a641754182d53f0677cd4351a0e743e6f10b35122c3d7ea01202b9a5949f5546f63a253e41cda6bffdedb527288a7e24ed953f5c2680c70d6ff741f547a6416000000557aa888537a7cae7cac631f000000537acd9f6972ae7cac00c000013dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff98dcbd8b09011600142cda4f99ea8112e6fa61cdd26157ed6dc408332a00", "signing_instructions": [{"derivation_path": ["2c000000", "99000000", "01000000", "00000000", "01000000"], "sign_data": ["37727d44af9801e9723eb325592f4d55cc8d7e3815b1d663d61b7f1af9fc13a7"], "pubkey": "91ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e2"}], "fee": 10000000}
+```
+
+## Get transaction from blockcenter
+
+`get_transaction()` - Get Bytom transaction detail.
+
+> Parameter
+
+**transaction_id** (*str*) - Bytom transaction id, **[required]** <br/>
+**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
+**timeout** (*int*) - Request timeout, **[default to `60`]**
+
+> Return 
+
+**transaction** (*dict*) - Bytom transaction detail.
+
+```python
+>>> from pybytom.rpc import get_transaction
+>>> get_transaction(transaction_id, "mainnet")
+{"transaction": {"hash": "2993414225f65390220730d0c1a356c14e91bca76db112d37366df93e364a492", "status_fail": false, "size": 379, "submission_timestamp": 0, "memo": "", "inputs": [{"script": "00142cda4f99ea8112e6fa61cdd26157ed6dc408332a", "address": "bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7", "asset": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "amount": 2450000000, "type": "spend"}], "outputs": [{"utransactiono_id": "5edccebe497893c289121f9e365fdeb34c97008b9eb5a9960fe9541e7923aabc", "script": "01642091ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e220ac13c0bb1445423a641754182d53f0677cd4351a0e743e6f10b35122c3d7ea01202b9a5949f5546f63a253e41cda6bffdedb527288a7e24ed953f5c2680c70d6ff741f547a6416000000557aa888537a7cae7cac631f000000537acd9f6972ae7cac00c0", "address": "smart contract", "asset": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "amount": 1000, "type": "control"}, {"utransactiono_id": "f8cfbb692db1963be88b09c314adcc9e19d91c6c019aa556fb7cb76ba8ffa1fa", "script": "00142cda4f99ea8112e6fa61cdd26157ed6dc408332a", "address": "bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7", "asset": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "amount": 2439999000, "type": "control"}], "fee": 10000000, "balances": [{"asset": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "amount": "-10001000"}], "types": ["ordinary"]}, "raw_transaction": "070100010160015e7f2d7ecec3f61d30d0b2968973a3ac8448f0599ea20dce883b48c903c4d6e87fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8091a0900901011600142cda4f99ea8112e6fa61cdd26157ed6dc408332a22012091ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e20201ad01ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe80701880101642091ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e220ac13c0bb1445423a641754182d53f0677cd4351a0e743e6f10b35122c3d7ea01202b9a5949f5546f63a253e41cda6bffdedb527288a7e24ed953f5c2680c70d6ff741f547a6416000000557aa888537a7cae7cac631f000000537acd9f6972ae7cac00c000013dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff98dcbd8b09011600142cda4f99ea8112e6fa61cdd26157ed6dc408332a00", "signing_instructions": [{"derivation_path": ["2c000000", "99000000", "01000000", "00000000", "01000000"], "sign_data": ["37727d44af9801e9723eb325592f4d55cc8d7e3815b1d663d61b7f1af9fc13a7"], "pubkey": "91ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e2"}], "fee": 10000000}
+```
+
+## Submit transaction raw
+
+`submit_transaction_raw()` - Submit transaction raw to Bytom blockchain.
+
+> Parameter
+
+**guid** (*str*) - Bytom blockcenter guid, **[required]** <br/>
+**transaction_raw** (*str*) - Bytom transaction raw, **[required]** <br/>
+**signatures** (*str*) - Bytom signed datas, **[required]** <br/>
+**memo** (*str*) - memo, **[default to `mock`]** </br>
+**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
+**timeout** (*int*) - Request timeout, **[default to `60`]**
+
+> Return 
+
+**transaction** (*str*) - Bytom transaction id/hash.
+
+```python
+>>> from pybytom.rpc import submit_transaction_raw
+>>> submit_transaction_raw("guid", transaction_raw, [[...], [...]], "mainent")
+"2993414225f65390220730d0c1a356c14e91bca76db112d37366df93e364a492"
+```
+
+## Decode transaction raw
+
+`decode_transaction_raw()` - Get decode transaction raw.
+
+> Parameter
+
+**transaction_raw** (*str*) - Bytom transaction raw, **[required]** <br/>
+**network** (*str*) - Bytom network, **[default to `solonet`]** </br>
+**timeout** (*int*) - Request timeout, **[default to `60`]**
+
+> Return 
+
+**decoded** (*dict*) - Bytom decoded transaction raw.
+
+```python
+>>> from pybytom.rpc import decode_transaction_raw
+>>> decode_transaction_raw(transaction_raw, "testnet")
+{...}
+```
