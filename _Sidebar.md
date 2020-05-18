@@ -12,6 +12,6 @@
 
 [**Signature**](https://github.com/meherett/pybytom/wiki/Signature)
 
-[**RPC**](https://github.com/meherett/pybytom/wiki/RPC)
+[**Remote Procedure Call (RPC)**](https://github.com/meherett/pybytom/wiki/RPC)
 
 [**Utils**](https://github.com/meherett/pybytom/wiki/Utils)
