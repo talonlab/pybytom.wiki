@@ -15,6 +15,7 @@
   - [Get bytom xprivate key](#get-bytom-xprivate-key)
   - [Get bytom xpublic key](#get-bytom-xpublic-key)
   - [Get bytom expand xprivate key](#get-bytom-expand-xprivate-key)
+  - [Get bytom blockcenter GUID](#get-bytom-blockcenter-guid)
   - [Get bytom child xprivate key](#get-bytom-child-xprivate-key)
   - [Get bytom child xpublic key](#get-bytom-child-xpublic-key)
   - [Get bytom private key](#get-bytom-private-key)
@@ -22,6 +23,7 @@
   - [Get bytom derivation indexes](#get-bytom-derivation-indexes)
   - [Get bytom derivation path](#get-bytom-derivation-path)
   - [Get bytom control program](#get-bytom-control-program)
+  - [Get bytom balance](#get-bytom-balance)
   - [Get bytom address](#get-bytom-address)
   - [Sign message](#sign-message)
   - [Verify signature](#verify-signature)
@@ -357,6 +359,22 @@ None
 "205b15f70e253399da90b127b074ea02904594be9d54678207872ec1ba31ee5102416c643cfb46ab1ae5a524c8b4aaa002eb771d0d9cfc7490c0c3a8177e053e"
 ```
 
+## Get bytom blockcenter GUID
+
+`guid()` - Get Bytom wallet blockcenter guid.
+
+> Return
+
+**guid** (*str*) - Bytom blockcenter guid.
+
+```python
+>>> from pybytom.wallet import Wallet
+>>> wallet = Wallet(network="mainnet")
+>>> wallet.from_mnemonic("indicate warm sock mistake code spot acid ribbon sing over taxi toast")
+>>> wallet.guid()
+"f0ed6ddd-9d6b-49fd-8866-a52d1083a13b"
+```
+
 ## Get bytom child xprivate key
 
 `child_xprivate_key()` - Get bytom wallet child xprivate key.
@@ -476,6 +494,26 @@ None
 "00142cda4f99ea8112e6fa61cdd26157ed6dc408332a"
 ```
 
+## Get bytom balance
+
+`balance()` - Get bytom asset balance.
+
+> Parameter
+
+**asset** (*str*) - Bytom asset, **[defaults to BTM asset]**.
+
+> Return
+
+**balance** (*int*) - Bytom asset balance.
+
+```python
+>>> from pybytom.wallet import Wallet
+>>> wallet = Wallet(network="mainnet")
+>>> wallet.from_mnemonic("indicate warm sock mistake code spot acid ribbon sing over taxi toast")
+>>> wallet.balance()
+2450000000
+```
+
 ## Get bytom address
 
 `address()` - Get bytom wallet address.
@@ -547,6 +585,10 @@ True
 
 `dumps()` - Get bytom all wallet information's.
 
+> Parameter
+
+**guid** (*bool*) - Bytom blockcenter GUID, **[default to False]**.
+
 > Return
 
 **dumps** (*dict*) - Bytom all wallet information's.
@@ -557,7 +599,7 @@ True
 >>> wallet.from_mnemonic("indicate warm sock mistake code spot acid ribbon sing over taxi toast")
 >>> wallet.from_indexes(["2c000000", "99000000", "01000000", "00000000", "01000000"])
 >>> wallet.dumps()
-{'entropy': None, 'mnemonic': 'indicate warm sock mistake code spot acid ribbon sing over taxi toast', 'language': 'english', 'passphrase': None, 'seed': 'baff3e1fe60e1f2a2d840d304acc98d1818140c79354a353b400fb019bfb256bc392d7aa9047adff1f14bce0342e14605c6743a6c08e02150588375eb2eb7d49', 'xprivate_key': '205b15f70e253399da90b127b074ea02904594be9d54678207872ec1ba31ee51ef4490504bd2b6f997113671892458830de09518e6bd5958d5d5dd97624cfa4b', 'xpublic_key': '16476b7fd68ca2acd92cfc38fa353e75d6103f828276f44d587e660a6bd7a5c5ef4490504bd2b6f997113671892458830de09518e6bd5958d5d5dd97624cfa4b', 'expand_xprivate_key': '205b15f70e253399da90b127b074ea02904594be9d54678207872ec1ba31ee5102416c643cfb46ab1ae5a524c8b4aaa002eb771d0d9cfc7490c0c3a8177e053e', 'indexes': ['2c000000', '99000000', '01000000', '00000000', '01000000'], 'path': 'm/44/153/1/0/1', 'child_xprivate_key': 'e07af52746e7cccd0a7d1fba6651a6f474bada481f34b1c5bab5e2d71e36ee515803ee0a6682fb19e279d8f4f7acebee8abd0fc74771c71565f9a9643fd77141', 'child_xpublic_key': '91ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e25803ee0a6682fb19e279d8f4f7acebee8abd0fc74771c71565f9a9643fd77141', 'private_key': 'e07af52746e7cccd0a7d1fba6651a6f474bada481f34b1c5bab5e2d71e36ee515803ee0a6682fb19e279d8f4f7acebee8abd0fc74771c71565f9a9643fd77141', 'public_key': '91ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e2', 'program': '00142cda4f99ea8112e6fa61cdd26157ed6dc408332a', 'address': {'mainnet': 'bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7', 'solonet': 'sm1q9ndylx02syfwd7npehfxz4lddhzqsve2gdsdcs', 'testnet': 'tm1q9ndylx02syfwd7npehfxz4lddhzqsve2d2mgc0'}}
+{'entropy': None, 'mnemonic': 'indicate warm sock mistake code spot acid ribbon sing over taxi toast', 'language': 'english', 'passphrase': None, 'seed': 'baff3e1fe60e1f2a2d840d304acc98d1818140c79354a353b400fb019bfb256bc392d7aa9047adff1f14bce0342e14605c6743a6c08e02150588375eb2eb7d49', 'xprivate_key': '205b15f70e253399da90b127b074ea02904594be9d54678207872ec1ba31ee51ef4490504bd2b6f997113671892458830de09518e6bd5958d5d5dd97624cfa4b', 'xpublic_key': '16476b7fd68ca2acd92cfc38fa353e75d6103f828276f44d587e660a6bd7a5c5ef4490504bd2b6f997113671892458830de09518e6bd5958d5d5dd97624cfa4b', 'expand_xprivate_key': '205b15f70e253399da90b127b074ea02904594be9d54678207872ec1ba31ee5102416c643cfb46ab1ae5a524c8b4aaa002eb771d0d9cfc7490c0c3a8177e053e', 'guid': None, 'indexes': ['2c000000', '99000000', '01000000', '00000000', '01000000'], 'path': 'm/44/153/1/0/1', 'child_xprivate_key': 'e07af52746e7cccd0a7d1fba6651a6f474bada481f34b1c5bab5e2d71e36ee515803ee0a6682fb19e279d8f4f7acebee8abd0fc74771c71565f9a9643fd77141', 'child_xpublic_key': '91ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e25803ee0a6682fb19e279d8f4f7acebee8abd0fc74771c71565f9a9643fd77141', 'private_key': 'e07af52746e7cccd0a7d1fba6651a6f474bada481f34b1c5bab5e2d71e36ee515803ee0a6682fb19e279d8f4f7acebee8abd0fc74771c71565f9a9643fd77141', 'public_key': '91ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e2', 'program': '00142cda4f99ea8112e6fa61cdd26157ed6dc408332a', 'address': {'mainnet': 'bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7', 'solonet': 'sm1q9ndylx02syfwd7npehfxz4lddhzqsve2gdsdcs', 'testnet': 'tm1q9ndylx02syfwd7npehfxz4lddhzqsve2d2mgc0'}}
 ```
 
 # Wallet Tools
