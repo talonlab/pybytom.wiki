@@ -794,3 +794,22 @@ True
 >>> get_address("00142cda4f99ea8112e6fa61cdd26157ed6dc408332a", "mainnet")
 "bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7"
 ```
+
+## Get vapor address
+
+`get_vapor_address()` - Get bytom vapor address from program.
+
+> Parameter
+
+**program** (*str*) - Bytom control program, **[required]**. <br/>
+**network** (*str*) - Bytom network, **[default to solonet]**.
+
+> Return
+
+**vapor_address** (*str*) - Bytom vapor address.
+
+```python
+>>> from pybytom.wallet.tools import get_vapor_address
+>>> get_vapor_address("00142cda4f99ea8112e6fa61cdd26157ed6dc408332a", "mainnet")
+"vp1q9ndylx02syfwd7npehfxz4lddhzqsve2za23ag"
+```
