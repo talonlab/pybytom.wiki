@@ -20,8 +20,8 @@
 
 - [Transaction Tools](https://github.com/meherett/pybytom/wiki/Transaction#transaction-tools)
 
-[**Remote Procedure Call (RPC)**](https://github.com/meherett/pybytom/wiki/RPC)
-
 [**Script**](https://github.com/meherett/pybytom/wiki/Script)
+
+[**Remote Procedure Call (RPC)**](https://github.com/meherett/pybytom/wiki/RPC)
 
 [**Utils**](https://github.com/meherett/pybytom/wiki/Utils)
