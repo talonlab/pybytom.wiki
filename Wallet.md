@@ -12,22 +12,23 @@
   - [Get passphrase](#get-passphrase)
   - [Get language](#get-language)
   - [Get seed](#get-seed)
-  - [Get bytom xprivate key](#get-bytom-xprivate-key)
-  - [Get bytom xpublic key](#get-bytom-xpublic-key)
-  - [Get bytom expand xprivate key](#get-bytom-expand-xprivate-key)
-  - [Get bytom blockcenter GUID](#get-bytom-blockcenter-guid)
-  - [Get bytom child xprivate key](#get-bytom-child-xprivate-key)
-  - [Get bytom child xpublic key](#get-bytom-child-xpublic-key)
-  - [Get bytom private key](#get-bytom-private-key)
-  - [Get bytom public key](#get-bytom-public-key)
-  - [Get bytom derivation indexes](#get-bytom-derivation-indexes)
-  - [Get bytom derivation path](#get-bytom-derivation-path)
-  - [Get bytom control program](#get-bytom-control-program)
-  - [Get bytom balance](#get-bytom-balance)
-  - [Get bytom address](#get-bytom-address)
+  - [Get Bytom xprivate key](#get-bytom-xprivate-key)
+  - [Get Bytom xpublic key](#get-bytom-xpublic-key)
+  - [Get Bytom expand xprivate key](#get-bytom-expand-xprivate-key)
+  - [Get Bytom blockcenter GUID](#get-bytom-blockcenter-guid)
+  - [Get Bytom child xprivate key](#get-bytom-child-xprivate-key)
+  - [Get Bytom child xpublic key](#get-bytom-child-xpublic-key)
+  - [Get Bytom private key](#get-bytom-private-key)
+  - [Get Bytom public key](#get-bytom-public-key)
+  - [Get Bytom derivation indexes](#get-bytom-derivation-indexes)
+  - [Get Bytom derivation path](#get-bytom-derivation-path)
+  - [Get Bytom control program](#get-bytom-control-program)
+  - [Get Bytom address](#get-bytom-address)
+  - [Get Bytom sidechain vapor address](#get-bytom-sidechain-vapor-address)
+  - [Get Bytom balance](#get-bytom-balance)
   - [Sign message](#sign-message)
   - [Verify signature](#verify-signature)
-  - [Get all bytom wallet info's](#get-all-bytom-wallet-info's)
+  - [Get all Bytom wallet info's](#get-all-Bytom-wallet-info's)
 - [Wallet Tools](#wallet-tools)
   - [Get xpublic key](#get-xpublic-key)
   - [Get expand xprivate key](#get-expand-xprivate-key)
@@ -64,7 +65,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 ## Initialize wallet from entropy
 
-`from_entropy()` - Get bytom wallet from entropy.
+`from_entropy()` - Get Bytom wallet from entropy.
 
 > Parameter
 
@@ -85,7 +86,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 ## Initialize wallet from mnemonic
 
-`from_mnemonic()` - Get bytom wallet from mnemonic.
+`from_mnemonic()` - Get Bytom wallet from mnemonic.
 
 > Parameter
 
@@ -106,7 +107,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 ## Initialize wallet from seed
 
-`from_seed()` - Get bytom wallet from seed.
+`from_seed()` - Get Bytom wallet from seed.
 
 > Parameter
 
@@ -125,7 +126,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 ## Initialize wallet from xprivate_key
 
-`from_xprivate_key()` - Get bytom wallet from xprivate key.
+`from_xprivate_key()` - Get Bytom wallet from xprivate key.
 
 > Parameter
 
@@ -144,7 +145,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 ## Drive wallet from indexes
 
-`from_indexes()` - Drive bytom wallet from indexes.
+`from_indexes()` - Drive Bytom wallet from indexes.
 
 > Parameter
 
@@ -164,7 +165,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 ## Drive wallet from index
 
-`from_index()` - Drive bytom wallet from index.
+`from_index()` - Drive Bytom wallet from index.
 
 > Parameter
 
@@ -189,7 +190,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 ## Drive wallet from path
 
-`from_path()` - Drive bytom wallet from path.
+`from_path()` - Drive Bytom wallet from path.
 
 > Parameter
 
@@ -311,9 +312,9 @@ None
 "baff3e1fe60e1f2a2d840d304acc98d1818140c79354a353b400fb019bfb256bc392d7aa9047adff1f14bce0342e14605c6743a6c08e02150588375eb2eb7d49"
 ```
 
-## Get bytom xprivate key
+## Get Bytom xprivate key
 
-`xprivate_key()` - Get bytom wallet xprivate key.
+`xprivate_key()` - Get Bytom wallet xprivate key.
 
 > Return
 
@@ -327,9 +328,9 @@ None
 "205b15f70e253399da90b127b074ea02904594be9d54678207872ec1ba31ee51ef4490504bd2b6f997113671892458830de09518e6bd5958d5d5dd97624cfa4b"
 ```
 
-## Get bytom xpublic key
+## Get Bytom xpublic key
 
-`xpublic_key()` - Get bytom wallet xpublic key.
+`xpublic_key()` - Get Bytom wallet xpublic key.
 
 > Return
 
@@ -343,9 +344,9 @@ None
 "16476b7fd68ca2acd92cfc38fa353e75d6103f828276f44d587e660a6bd7a5c5ef4490504bd2b6f997113671892458830de09518e6bd5958d5d5dd97624cfa4b"
 ```
 
-## Get bytom expand xprivate key
+## Get Bytom expand xprivate key
 
-`expand_xprivate_key()` - Get bytom wallet expand xprivate key.
+`expand_xprivate_key()` - Get Bytom wallet expand xprivate key.
 
 > Return
 
@@ -359,7 +360,7 @@ None
 "205b15f70e253399da90b127b074ea02904594be9d54678207872ec1ba31ee5102416c643cfb46ab1ae5a524c8b4aaa002eb771d0d9cfc7490c0c3a8177e053e"
 ```
 
-## Get bytom blockcenter GUID
+## Get Bytom blockcenter GUID
 
 `guid()` - Get Bytom wallet blockcenter guid.
 
@@ -375,9 +376,9 @@ None
 "f0ed6ddd-9d6b-49fd-8866-a52d1083a13b"
 ```
 
-## Get bytom child xprivate key
+## Get Bytom child xprivate key
 
-`child_xprivate_key()` - Get bytom wallet child xprivate key.
+`child_xprivate_key()` - Get Bytom wallet child xprivate key.
 
 > Return
 
@@ -392,9 +393,9 @@ None
 "e07af52746e7cccd0a7d1fba6651a6f474bada481f34b1c5bab5e2d71e36ee515803ee0a6682fb19e279d8f4f7acebee8abd0fc74771c71565f9a9643fd77141"
 ```
 
-## Get bytom child xpublic key
+## Get Bytom child xpublic key
 
-`child_xpublic_key()` - Get bytom wallet child xpublic key.
+`child_xpublic_key()` - Get Bytom wallet child xpublic key.
 
 > Return
 
@@ -409,9 +410,9 @@ None
 "91ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e25803ee0a6682fb19e279d8f4f7acebee8abd0fc74771c71565f9a9643fd77141"
 ```
 
-## Get bytom private key
+## Get Bytom private key
 
-`private_key()` - Get bytom wallet private key.
+`private_key()` - Get Bytom wallet private key.
 
 > Return
 
@@ -426,9 +427,9 @@ None
 "e07af52746e7cccd0a7d1fba6651a6f474bada481f34b1c5bab5e2d71e36ee515803ee0a6682fb19e279d8f4f7acebee8abd0fc74771c71565f9a9643fd77141"
 ```
 
-## Get bytom public key
+## Get Bytom public key
 
-`public_key()` - Get bytom wallet public key.
+`public_key()` - Get Bytom wallet public key.
 
 > Return
 
@@ -443,9 +444,9 @@ None
 "91ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e2"
 ```
 
-## Get bytom derivation indexes
+## Get Bytom derivation indexes
 
-`indexes()` - Get bytom wallet derivation indexes.
+`indexes()` - Get Bytom wallet derivation indexes.
 
 > Return
 
@@ -460,9 +461,9 @@ None
 ["2c000000", "99000000", "01000000", "00000000", "01000000"]
 ```
 
-## Get bytom derivation path
+## Get Bytom derivation path
 
-`path()` - Get bytom wallet derivation path.
+`path()` - Get Bytom wallet derivation path.
 
 > Return
 
@@ -477,9 +478,9 @@ None
 "m/44/153/1/0/1"
 ```
 
-## Get bytom control program
+## Get Bytom control program
 
-`program()` - Get bytom wallet control program.
+`program()` - Get Bytom wallet control program.
 
 > Return
 
@@ -494,9 +495,51 @@ None
 "00142cda4f99ea8112e6fa61cdd26157ed6dc408332a"
 ```
 
-## Get bytom balance
+## Get Bytom address
 
-`balance()` - Get bytom asset balance.
+`address()` - Get Bytom wallet address.
+
+> Parameter
+
+**network** (*str*) - Bytom network, **[defaults to solonet]**.
+
+> Return
+
+**address** (*str*) - Bytom wallet address.
+
+```python
+>>> from pybytom.wallet import Wallet
+>>> wallet = Wallet(network="mainnet")
+>>> wallet.from_mnemonic("indicate warm sock mistake code spot acid ribbon sing over taxi toast")
+>>> wallet.from_indexes(["2c000000", "99000000", "01000000", "00000000", "01000000"])
+>>> wallet.address(network="mainnet")
+"bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7"
+```
+
+## Get Bytom sidechain vapor address
+
+`address()` - Get Bytom wallet vapor address.
+
+> Parameter
+
+**network** (*str*) - Bytom network, **[defaults to solonet]**.
+
+> Return
+
+**address** (*str*) - Bytom wallet address.
+
+```python
+>>> from pybytom.wallet import Wallet
+>>> wallet = Wallet(network="mainnet")
+>>> wallet.from_mnemonic("indicate warm sock mistake code spot acid ribbon sing over taxi toast")
+>>> wallet.from_indexes(["2c000000", "99000000", "01000000", "00000000", "01000000"])
+>>> wallet.vapor_address(network="mainnet")
+"vp1q9ndylx02syfwd7npehfxz4lddhzqsve2za23ag"
+```
+
+## Get Bytom balance
+
+`balance()` - Get Bytom asset balance.
 
 > Parameter
 
@@ -512,27 +555,6 @@ None
 >>> wallet.from_mnemonic("indicate warm sock mistake code spot acid ribbon sing over taxi toast")
 >>> wallet.balance()
 2450000000
-```
-
-## Get bytom address
-
-`address()` - Get bytom wallet address.
-
-> Parameter
-
-**network** (*str*) - Bytom network, **[defaults to solonet]**.
-
-> Return
-
-**address** (*str*) - Bytom wallet address.
-
-```python
->>> from pybytom.wallet import Wallet
->>> wallet = Wallet(network="mainnet")
->>> wallet.from_mnemonic("indicate warm sock mistake code spot acid ribbon sing over taxi toast")
->>> wallet.from_indexes(["2c000000", "99000000", "01000000", "00000000", "01000000"])
->>> wallet.address()
-"bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7"
 ```
 
 ## Sign message 
@@ -581,9 +603,9 @@ None
 True
 ```
 
-## Get all bytom wallet info's
+## Get all Bytom wallet info's
 
-`dumps()` - Get bytom all wallet information's.
+`dumps()` - Get Bytom all wallet information's.
 
 > Parameter
 
@@ -608,7 +630,7 @@ True
 
 ## Get xpublic key 
 
-`get_xpublic_key()` - Get bytom xpublic key from xprivate key.
+`get_xpublic_key()` - Get Bytom xpublic key from xprivate key.
 
 > Parameter
 
@@ -626,7 +648,7 @@ True
 
 ## Get expand xprivate key
 
-`get_expand_xprivate_key()` - Get bytom expand xprivate key from xprivate key.
+`get_expand_xprivate_key()` - Get Bytom expand xprivate key from xprivate key.
 
 > Parameter
 
@@ -680,7 +702,7 @@ True
 
 ## Get child xprivate key
 
-`get_child_xprivate_key()` - Get bytom get child xprivate key.
+`get_child_xprivate_key()` - Get Bytom get child xprivate key.
 
 > Parameter
 
@@ -700,7 +722,7 @@ True
 
 ## Get child xpublic key
 
-`get_child_xpublic_key()` - Get bytom get child xpublic key.
+`get_child_xpublic_key()` - Get Bytom get child xpublic key.
 
 > Parameter
 
@@ -720,7 +742,7 @@ True
 
 ## Get private key
 
-`get_private_key()` - Get bytom private key from xprivate key and this is also the same with `get_child_xprivate_key()` function.
+`get_private_key()` - Get Bytom private key from xprivate key and this is also the same with `get_child_xprivate_key()` function.
 
 > Parameter
 
@@ -740,7 +762,7 @@ True
 
 ## Get public key
 
-`get_public_key()` - Get bytom public key from xpublic key.
+`get_public_key()` - Get Bytom public key from xpublic key.
 
 > Parameter
 
@@ -760,7 +782,7 @@ True
 
 ## Get program
 
-`get_program()` - Get bytom control program from public key.
+`get_program()` - Get Bytom control program from public key.
 
 > Parameter
 
@@ -778,7 +800,7 @@ True
 
 ## Get address
 
-`get_address()` - Get bytom address from program.
+`get_address()` - Get Bytom address from program.
 
 > Parameter
 
@@ -797,7 +819,7 @@ True
 
 ## Get vapor address
 
-`get_vapor_address()` - Get bytom vapor address from program.
+`get_vapor_address()` - Get Bytom vapor address from program.
 
 > Parameter
 
