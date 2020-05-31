@@ -22,4 +22,6 @@
 
 [**Remote Procedure Call (RPC)**](https://github.com/meherett/pybytom/wiki/RPC)
 
+[**Script**](https://github.com/meherett/pybytom/wiki/Script)
+
 [**Utils**](https://github.com/meherett/pybytom/wiki/Utils)
