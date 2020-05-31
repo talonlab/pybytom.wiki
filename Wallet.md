@@ -12,7 +12,7 @@
   - [Get passphrase](#get-passphrase)
   - [Get language](#get-language)
   - [Get seed](#get-seed)
-  - [Get Bytom xprivate key](#get-bytom-xprivate-key)
+  - [Get bytom xprivate key](#get-bytom-xprivate-key)
   - [Get Bytom xpublic key](#get-bytom-xpublic-key)
   - [Get Bytom expand xprivate key](#get-bytom-expand-xprivate-key)
   - [Get Bytom blockcenter GUID](#get-bytom-blockcenter-guid)
@@ -23,12 +23,11 @@
   - [Get Bytom derivation indexes](#get-bytom-derivation-indexes)
   - [Get Bytom derivation path](#get-bytom-derivation-path)
   - [Get Bytom control program](#get-bytom-control-program)
-  - [Get Bytom address](#get-bytom-address)
-  - [Get Bytom sidechain vapor address](#get-bytom-sidechain-vapor-address)
   - [Get Bytom balance](#get-bytom-balance)
+  - [Get Bytom address](#get-bytom-address)
   - [Sign message](#sign-message)
   - [Verify signature](#verify-signature)
-  - [Get all Bytom wallet info's](#get-all-Bytom-wallet-info's)
+  - [Get all Bytom wallet info's](#get-all-bytom-wallet-info's)
 - [Wallet Tools](#wallet-tools)
   - [Get xpublic key](#get-xpublic-key)
   - [Get expand xprivate key](#get-expand-xprivate-key)
@@ -51,7 +50,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 > Parameter
 
-**network** (*str*) - Bytom network, **[defaults to solonet]**.
+**network** (*str*) - Bytom network, **[defaults to `solonet`]**.
 
 > Return
 
@@ -70,8 +69,8 @@ Bytom has only three networks mainnet, solonet and testnet.
 > Parameter
 
 **entropy** (*str*) - Entropy hex string, **[required]**. <br/>
-**passphrase** (*str*) - Secret password/passphrase, **[defaults to None]**. <br/>
-**language** (*str*) - Mnemonic language, **[defaults to english]**.
+**passphrase** (*str*) - Secret password/passphrase, **[defaults to `None`]**. <br/>
+**language** (*str*) - Mnemonic language, **[defaults to `english`]**.
 
 > Return
 
@@ -92,7 +91,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 
 **mnemonic** (*str*) - 12 words mnemonic, **[required]**. <br/>
 **passphrase** (*str*) - Secret password/passphrase, **[defaults to None]**. <br/>
-**language** (*str*) - Mnemonic language, **[defaults to None]**.
+**language** (*str*) - Mnemonic language, **[defaults to `None`]**.
 
 > Return
 
@@ -170,7 +169,7 @@ Bytom has only three networks mainnet, solonet and testnet.
 > Parameter
 
 **index** (*int*) - Bytom derivation index, **[required]**. <br/>
-**harden** (*bool*) - BIP 32 key harden, **[default to False]**.
+**harden** (*bool*) - BIP 32 key harden, **[default to `False`]**.
 
 > Return
 
@@ -495,55 +494,13 @@ None
 "00142cda4f99ea8112e6fa61cdd26157ed6dc408332a"
 ```
 
-## Get Bytom address
-
-`address()` - Get Bytom wallet address.
-
-> Parameter
-
-**network** (*str*) - Bytom network, **[defaults to solonet]**.
-
-> Return
-
-**address** (*str*) - Bytom wallet address.
-
-```python
->>> from pybytom.wallet import Wallet
->>> wallet = Wallet(network="mainnet")
->>> wallet.from_mnemonic("indicate warm sock mistake code spot acid ribbon sing over taxi toast")
->>> wallet.from_indexes(["2c000000", "99000000", "01000000", "00000000", "01000000"])
->>> wallet.address(network="mainnet")
-"bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7"
-```
-
-## Get Bytom sidechain vapor address
-
-`address()` - Get Bytom wallet vapor address.
-
-> Parameter
-
-**network** (*str*) - Bytom network, **[defaults to solonet]**.
-
-> Return
-
-**address** (*str*) - Bytom wallet address.
-
-```python
->>> from pybytom.wallet import Wallet
->>> wallet = Wallet(network="mainnet")
->>> wallet.from_mnemonic("indicate warm sock mistake code spot acid ribbon sing over taxi toast")
->>> wallet.from_indexes(["2c000000", "99000000", "01000000", "00000000", "01000000"])
->>> wallet.vapor_address(network="mainnet")
-"vp1q9ndylx02syfwd7npehfxz4lddhzqsve2za23ag"
-```
-
 ## Get Bytom balance
 
 `balance()` - Get Bytom asset balance.
 
 > Parameter
 
-**asset** (*str*) - Bytom asset, **[defaults to BTM asset]**.
+**asset** (*str*) - Bytom asset, **[defaults to BTM `asset`]**.
 
 > Return
 
@@ -555,6 +512,27 @@ None
 >>> wallet.from_mnemonic("indicate warm sock mistake code spot acid ribbon sing over taxi toast")
 >>> wallet.balance()
 2450000000
+```
+
+## Get Bytom address
+
+`address()` - Get Bytom wallet address.
+
+> Parameter
+
+**network** (*str*) - Bytom network, **[defaults to `solonet`]**.
+
+> Return
+
+**address** (*str*) - Bytom wallet address.
+
+```python
+>>> from pybytom.wallet import Wallet
+>>> wallet = Wallet(network="mainnet")
+>>> wallet.from_mnemonic("indicate warm sock mistake code spot acid ribbon sing over taxi toast")
+>>> wallet.from_indexes(["2c000000", "99000000", "01000000", "00000000", "01000000"])
+>>> wallet.address()
+"bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7"
 ```
 
 ## Sign message 
@@ -609,7 +587,7 @@ True
 
 > Parameter
 
-**guid** (*bool*) - Bytom blockcenter GUID, **[default to False]**.
+**guid** (*bool*) - Bytom blockcenter GUID, **[default to `False`]**.
 
 > Return
 
@@ -707,8 +685,8 @@ True
 > Parameter
 
 **xprivate_key** (*str*) - Bytom xprivate key, **[required]**. <br/>
-**indexes** (*list*) - Bytom derivation indexes, **[default to INDEXES]**. <br/>
-**path** (*str*) -  Bytom derivation path, **[default to None]**.
+**indexes** (*list*) - Bytom derivation indexes, **[default to `INDEXES`]**. <br/>
+**path** (*str*) -  Bytom derivation path, **[default to `None`]**.
 
 > Return
 
@@ -727,8 +705,8 @@ True
 > Parameter
 
 **xpublic_key** (*str*) - Bytom xpublic key, **[required]**. <br/>
-**indexes** (*list*) - Bytom derivation indexes, **[default to INDEXES]**. <br/>
-**path** (*str*) -  Bytom derivation path, **[default to None]**.
+**indexes** (*list*) - Bytom derivation indexes, **[default to `INDEXES`]**. <br/>
+**path** (*str*) -  Bytom derivation path, **[default to `None`]**.
 
 > Return
 
@@ -747,8 +725,8 @@ True
 > Parameter
 
 **xprivate_key** (*str*) - Bytom xprivate key, **[required]**. <br/>
-**indexes** (*list*) - Bytom derivation indexes, **[default to INDEXES]**. <br/>
-**path** (*str*) -  Bytom derivation path, **[default to None]**.
+**indexes** (*list*) - Bytom derivation indexes, **[default to `INDEXES`]**. <br/>
+**path** (*str*) -  Bytom derivation path, **[default to `None`]**.
 
 > Return
 
@@ -767,8 +745,8 @@ True
 > Parameter
 
 **xpublic_key** (*str*) - Bytom xpublic key, **[required]**. <br/>
-**indexes** (*list*) - Bytom derivation indexes, **[default to INDEXES]**. <br/>
-**path** (*str*) -  Bytom derivation path, **[default to None]**.
+**indexes** (*list*) - Bytom derivation indexes, **[default to `INDEXES`]**. <br/>
+**path** (*str*) -  Bytom derivation path, **[default to `None`]**.
 
 > Return
 
@@ -805,7 +783,7 @@ True
 > Parameter
 
 **program** (*str*) - Bytom control program, **[required]**. <br/>
-**network** (*str*) - Bytom network, **[default to solonet]**.
+**network** (*str*) - Bytom network, **[default to `solonet`]**.
 
 > Return
 
@@ -824,7 +802,7 @@ True
 > Parameter
 
 **program** (*str*) - Bytom control program, **[required]**. <br/>
-**network** (*str*) - Bytom network, **[default to solonet]**.
+**network** (*str*) - Bytom network, **[default to `solonet`]**.
 
 > Return
 
