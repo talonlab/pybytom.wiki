@@ -23,7 +23,7 @@
 
 ```python
 >>> from pybytom.rpc import get_balance
->>> get_balance("bm1qzx7pjr6whcaxmh9u0thkjuavf2ynk3zkgshhle", "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "mainnet")
+>>> get_balance("bm1qsafypwnxv3keqrzem5sdsse4rshuhmku7kpnxq", "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "mainnet")
 2580000000
 ```
 
