@@ -20,7 +20,7 @@ PIP to install shuttle globally. For Linux sudo may be required.
 $ pip install pybytom
 ```
 
-For the specific version
+For specific version
 
 ```
 $ pip install pybytom==1.0.0
