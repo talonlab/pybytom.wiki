@@ -10,7 +10,7 @@ Python library with tools for Bytom blockchain.
 
 ## Installation
 
-PIP to install shuttle globally. For Linux sudo may be required.
+PIP to install pybytom globally. For Linux sudo may be required.
 
 ```
 $ pip install pybytom
