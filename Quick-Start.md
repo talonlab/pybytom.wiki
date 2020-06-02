@@ -8,19 +8,19 @@ from pybytom.utils import generate_entropy
 
 import json
 
-# 128 strength entropy
-ENTROPY = generate_entropy(strength=128)
-# Secret passphrase
+# Choose strength 128, 160, 192, 224 or 256
+ENTROPY = generate_entropy(strength=128)  # Default is 128
+# Secret password/passphrase
 PASSPHRASE = None  # str("meherett")
-# Choose language english, french, italian, spanish, chinese_simplified, chinese_traditional, japanese & korean
-LANGUAGE = "chinese_traditional"  # default is english
+# Choose language english, french, italian, spanish, chinese_simplified, chinese_traditional, japanese or korean
+LANGUAGE = "chinese_traditional"  # Default is english
 
 # Initialize wallet
-wallet = Wallet(network="mainnet")
+wallet = Wallet(network="mainnet")  # Choose network mainnet, solonet or testnet 
 # Get Bytom wallet from entropy
 wallet.from_entropy(entropy=ENTROPY, passphrase=PASSPHRASE, language=LANGUAGE)
 
-# Derivation from path 
+# Derivation from path
 # wallet.from_path("m/44/153/47/61/89")
 # Or derivation from index
 wallet.from_index(44)
@@ -60,6 +60,11 @@ print(json.dumps(wallet.dumps(guid=True), indent=4, ensure_ascii=False))
         "mainnet": "bm1qsafypwnxv3keqrzem5sdsse4rshuhmku7kpnxq",
         "solonet": "sm1qsafypwnxv3keqrzem5sdsse4rshuhmkul8tjxw",
         "testnet": "tm1qsafypwnxv3keqrzem5sdsse4rshuhmku6qqhx3"
+    },
+    "vapor_address": {
+        "mainnet": "vp1qsafypwnxv3keqrzem5sdsse4rshuhmku4h3wrk",
+        "solonet": "sp1qsafypwnxv3keqrzem5sdsse4rshuhmkuajnxra",
+        "testnet": "tp1qsafypwnxv3keqrzem5sdsse4rshuhmkuc4crrz"
     }
 }
 ```
@@ -149,6 +154,91 @@ Verified: True
 ```
 </details>
 
+### bytom transaction
+
+```python
+#!/usr/bin/env python3
+
+from pybytom.transaction import Transaction
+from pybytom.transaction.actions import spend_wallet, control_address
+from pybytom.rpc import submit_transaction_raw
+from pybytom.wallet import Wallet
+
+# Bytom network & mnemonic
+NETWORK, MNEMONIC = "mainnet", "prugna argento mittente arnese zinco filo piattino medesimo retina coltivato copione prolunga"
+# Bytom amount & asset id
+AMOUNT, ASSET = 100_000_000, "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+# Recipient address
+RECIPIENT_ADDRESS = "bm1qsafypwnxv3keqrzem5sdsse4rshuhmku7kpnxq"
+
+# Initializing sender wallet from mnemonic and driving from path
+wallet = Wallet(network=NETWORK).from_mnemonic(mnemonic=MNEMONIC).from_path(path="m/44/153/1/0/1")
+
+# Initializing transaction and building transaction
+transaction = Transaction(network=NETWORK).build_transaction(
+    guid=wallet.guid(),
+    inputs=[
+        spend_wallet(
+            asset=ASSET,
+            amount=AMOUNT
+        )
+    ],
+    outputs=[
+        control_address(
+            asset=ASSET,
+            address=RECIPIENT_ADDRESS,
+            amount=AMOUNT
+        )
+    ],
+    fee=10_000_000,
+    confirmations=1
+)
+
+# Print transaction info's
+print(f"Transaction Fee: {transaction.fee()}")
+print(f"Transaction Confirmations: {transaction.confirmations()}")
+print(f"Transaction Hash: {transaction.hash()}")
+print(f"Transaction Raw: {transaction.raw()}")
+print(f"Transaction Json: {transaction.json()}")
+print(f"Transaction Unsigned Datas: {transaction.unsigned_datas(detail=False)}")
+
+# Print before signing transaction signatures
+print(f"\nBefore Signing Transaction Signatures: {transaction.signatures()}")
+# Singing datas
+transaction.sign(
+    xprivate_key=wallet.xprivate_key(),
+    indexes=["2c000000", "99000000", "01000000", "00000000", "01000000"]
+)
+# Print after signed transaction signatures
+print(f"After Signed Transaction Signatures: {transaction.signatures()}")
+
+# Submitting transaction raw
+print("\nSubmitted Transaction Id:", submit_transaction_raw(
+    guid=wallet.guid(),
+    transaction_raw=transaction.raw(),
+    signatures=transaction.signatures(),
+    network=NETWORK
+))
+```
+
+<details>
+  <summary>Output</summary><br/>
+
+```shell script
+Transaction Fee: 10000000
+Transaction Confirmations: 1
+Transaction Hash: 9871c2fdf066c2506e152e388957c994ce34dac851a5752c11a8b3f7c1aaf718
+Transaction Raw: 070100010160015e1a27542761cb9060e50ff53fe794a24fd59991aee13ee09f45536f40e5ab08ddfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f287850801011600142cda4f99ea8112e6fa61cdd26157ed6dc408332a22012091ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e202013cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80c2d72f01160014875240ba66646d900c59dd20d843351c2fcbeedc00013dfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff083ced007011600142cda4f99ea8112e6fa61cdd26157ed6dc408332a00
+Transaction Json: {'hash': '9871c2fdf066c2506e152e388957c994ce34dac851a5752c11a8b3f7c1aaf718', 'status_fail': False, 'size': 265, 'submission_timestamp': 0, 'memo': '', 'inputs': [{'script': '00142cda4f99ea8112e6fa61cdd26157ed6dc408332a', 'address': 'bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7', 'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': 2158098800, 'type': 'spend'}], 'outputs': [{'utxo_id': '18783c9fc4d8cd963ea56ff3a35682e7c4cc8a62660162a533427fa475d7c922', 'script': '0014875240ba66646d900c59dd20d843351c2fcbeedc', 'address': 'bm1qsafypwnxv3keqrzem5sdsse4rshuhmku7kpnxq', 'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': 100000000, 'type': 'control'}, {'utxo_id': '1fceb34f43da75346eeb6375047bb397f6120b8c142946b5fa52d883ff284f03', 'script': '00142cda4f99ea8112e6fa61cdd26157ed6dc408332a', 'address': 'bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7', 'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': 2048098800, 'type': 'control'}], 'fee': 10000000, 'balances': [{'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': '-110000000'}], 'types': ['ordinary']}
+Transaction Unsigned Datas: [{'datas': ['efecec3cbe374bf69553f5345797d4a57ffab938b5b93a922abedd5b2b333ae6'], 'public_key': '91ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e2', 'network': 'mainnet', 'path': 'm/44/153/1/0/1'}]
+
+Before Signing Transaction Signatures: []
+After Signed Transaction Signatures: [['33386e69735687f28ff3f864d7ae573928054f520b56b9f02799d85cdb69a07885923323cd10a0d9e5b062dd8df4926c8b85c202f0af9e5632767f7355e0520c']]
+
+Submitted Transaction Id: 9871c2fdf066c2506e152e388957c994ce34dac851a5752c11a8b3f7c1aaf718
+```
+</details>
+
 ### bytom normal transaction
 
 ```python
@@ -168,7 +258,7 @@ wallet = Wallet(network=NETWORK).from_mnemonic(mnemonic=MNEMONIC).from_path(path
 normal_transaction = NormalTransaction(network=NETWORK).build_transaction(
     guid=wallet.guid(),
     recipients={
-        "bm1qzx7pjr6whcaxmh9u0thkjuavf2ynk3zkgshhle": 10_000_000,  # recipient 1
+        "bm1qsafypwnxv3keqrzem5sdsse4rshuhmku7kpnxq": 10_000_000,  # recipient 1
         "bm1q8wjwl5pxava9zgukf0sadqm5ec2aq0kt84hpxn": 90_000_000   # recipient 2
     },
     asset="ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
@@ -192,7 +282,7 @@ normal_transaction.sign(
 print(f"After Signed Normal Transaction Signatures: {normal_transaction.signatures()}")
 
 # Submitting transaction raw
-print("\nSubmitted Bytom Blockchain Transaction Hash:", submit_transaction_raw(
+print("\nSubmitted Normal Transaction Id:", submit_transaction_raw(
     guid=wallet.guid(), 
     transaction_raw=normal_transaction.raw(),
     signatures=normal_transaction.signatures(),
@@ -208,7 +298,7 @@ Normal Transaction Fee: 10000000
 Normal Transaction Confirmations: 1
 Normal Transaction Hash: 72868fe4134bb2e58c67e1c67a71c5bbed5bf8259e8405203d95a70294ea0629
 Normal Transaction Raw: 070100010160015eeef93f1d43b10b7cb076603f706a69dcfb7b0637b4a747153f5240516861f2defffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff08fb7e40801011600142cda4f99ea8112e6fa61cdd26157ed6dc408332a22012091ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e203013cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80ade2040116001411bc190f4ebe3a6ddcbc7aef6973ac4a893b445600013cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8095f52a011600143ba4efd026eb3a5123964be1d68374ce15d03ecb00013dfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0a0fdaf08011600142cda4f99ea8112e6fa61cdd26157ed6dc408332a00
-Normal Transaction Json: {'hash': '72868fe4134bb2e58c67e1c67a71c5bbed5bf8259e8405203d95a70294ea0629', 'status_fail': False, 'size': 328, 'submission_timestamp': 0, 'memo': '', 'inputs': [{'script': '00142cda4f99ea8112e6fa61cdd26157ed6dc408332a', 'address': 'bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7', 'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': 2358102000, 'type': 'spend'}], 'outputs': [{'utxo_id': '80a8cda6741c28921964c71a00d79531f068aa92e10ad36b113fc81927eed268', 'script': '001411bc190f4ebe3a6ddcbc7aef6973ac4a893b4456', 'address': 'bm1qzx7pjr6whcaxmh9u0thkjuavf2ynk3zkgshhle', 'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': 10000000, 'type': 'control'}, {'utxo_id': '1495fa02229be717fb749525678325c394fc50ad5dd88929003d11b5ccc05720', 'script': '00143ba4efd026eb3a5123964be1d68374ce15d03ecb', 'address': 'bm1q8wjwl5pxava9zgukf0sadqm5ec2aq0kt84hpxn', 'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': 90000000, 'type': 'control'}, {'utxo_id': '844d6ba91489d05afc2f17e5c2148c1a28901af13b531ff6c91df07a85ba5950', 'script': '00142cda4f99ea8112e6fa61cdd26157ed6dc408332a', 'address': 'bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7', 'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': 2248102000, 'type': 'control'}], 'fee': 10000000, 'balances': [{'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': '-110000000'}], 'types': ['ordinary']}
+Normal Transaction Json: {'hash': '72868fe4134bb2e58c67e1c67a71c5bbed5bf8259e8405203d95a70294ea0629', 'status_fail': False, 'size': 328, 'submission_timestamp': 0, 'memo': '', 'inputs': [{'script': '00142cda4f99ea8112e6fa61cdd26157ed6dc408332a', 'address': 'bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7', 'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': 2358102000, 'type': 'spend'}], 'outputs': [{'utxo_id': '80a8cda6741c28921964c71a00d79531f068aa92e10ad36b113fc81927eed268', 'script': '001411bc190f4ebe3a6ddcbc7aef6973ac4a893b4456', 'address': 'bm1qsafypwnxv3keqrzem5sdsse4rshuhmku7kpnxq', 'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': 10000000, 'type': 'control'}, {'utxo_id': '1495fa02229be717fb749525678325c394fc50ad5dd88929003d11b5ccc05720', 'script': '00143ba4efd026eb3a5123964be1d68374ce15d03ecb', 'address': 'bm1q8wjwl5pxava9zgukf0sadqm5ec2aq0kt84hpxn', 'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': 90000000, 'type': 'control'}, {'utxo_id': '844d6ba91489d05afc2f17e5c2148c1a28901af13b531ff6c91df07a85ba5950', 'script': '00142cda4f99ea8112e6fa61cdd26157ed6dc408332a', 'address': 'bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7', 'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': 2248102000, 'type': 'control'}], 'fee': 10000000, 'balances': [{'asset': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'amount': '-110000000'}], 'types': ['ordinary']}
 Normal Transaction Unsigned Datas: [{'datas': ['10f96b2eaa037d06cd5022ea50b8f184203c6ba1565a0618d19e3c8de3715c56'], 'public_key': '91ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448f22e2', 'network': 'mainnet', 'path': 'm/44/153/1/0/1'}]
 
 Before Signing Normal Transaction Signatures: []
@@ -249,7 +339,7 @@ advanced_transaction = AdvancedTransaction(network=NETWORK).build_transaction(
     outputs=[
         control_address(
             asset="f37dea62efd2965174b84bbb59a0bd0a671cf5fb2857303ffd77c1b482b84bdf",
-            amount=100,
+            amount=10_000_000,
             address=wallet.address()
         )
     ],
@@ -276,7 +366,7 @@ advanced_transaction.sign(
 print(f"After Signed Advanced Transaction Signatures: {advanced_transaction.signatures()}")
 
 # Submitting transaction raw
-print("\nSubmitted Bytom Blockchain Transaction Hash:", submit_transaction_raw(
+print("\nSubmitted Advanced Transaction Id:", submit_transaction_raw(
     guid=wallet.guid(), 
     transaction_raw=advanced_transaction.raw(),
     signatures=advanced_transaction.signatures(),
