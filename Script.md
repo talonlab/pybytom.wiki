@@ -82,7 +82,7 @@
 
 ```python
 >>> from pybytom.script import p2wpkh_address
->>> p2wpkh_address("875240ba66646d900c59dd20d843351c2fcbeedc")
+>>> p2wpkh_address("875240ba66646d900c59dd20d843351c2fcbeedc", "mainnet")
 "bm1qsafypwnxv3keqrzem5sdsse4rshuhmku7kpnxq"
 ```
 
@@ -159,6 +159,6 @@
 
 ```python
 >>> from pybytom.script import p2wsh_address
->>> p2wsh_address("e7e3ec6e67a48bb7a4ee323f04c251913e775507bb5c774a17aa0f905d05550c")
+>>> p2wsh_address("e7e3ec6e67a48bb7a4ee323f04c251913e775507bb5c774a17aa0f905d05550c", "mainnet")
 "bm1qul37cmn85j9m0f8wxglsfsj3jyl8w4g8hdw8wjsh4g8eqhg925xqheeud2"
 ```
