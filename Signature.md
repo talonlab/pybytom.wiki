@@ -7,12 +7,12 @@
 
 > Parameter
 
-**private_key** (*str*) - bytom private key. **[required]** <br/>
-**message** (*str*) - message data. **[required]**
+**private_key** (*str*) - Bytom private key. **[required]** <br/>
+**message** (*str*) - Message data. **[required]**
 
 > Return 
 
-**signature** (*str*) - signed message data.
+**signature** (*str*) - Signed message data.
 
 ```python
 >>> from pybytom.signature import sign
@@ -28,13 +28,13 @@
 
 > Parameter
 
-**public_key** (*str*) - bytom public key. **[required]** <br/>
-**message** (*str*) - message data. **[required]** <br/>
-**signature** (*str*) - signed message data. **[required]**
+**public_key** (*str*) - Bytom public key. **[required]** <br/>
+**message** (*str*) - Message data. **[required]** <br/>
+**signature** (*str*) - Signed message data. **[required]**
 
 > Return
 
-**verified** (*bool*) - verified True/False.
+**verified** (*bool*) - Verified True/False.
 
 ```python
 >>> from pybytom.signature import verify
