@@ -3,7 +3,7 @@
 [![PyPI Licence](https://img.shields.io/pypi/l/pybytom?color=black)](https://pypi.org/project/pybytom)
 [![Total alerts](https://img.shields.io/lgtm/alerts/github/meherett/pybytom)](https://lgtm.com/projects/g/meherett/pybytom/alerts)
 [![PyPI Status](https://img.shields.io/pypi/status/pybytom)](https://pypi.org/project/pybytom)
-[![Coverage Status](https://coveralls.io/repos/github/meherett/pybytom/badge.svg?branch=master)](https://coveralls.io/github/meherett/pybytom?branch=master)
+[![Coverage Status](https://coveralls.io/repos/github/meherett/pybytom/badge.svg?branch=master&kill_cache=1)](https://coveralls.io/github/meherett/pybytom?branch=master)
 
 Python library with tools for Bytom blockchain.
 
