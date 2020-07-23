@@ -1,4 +1,4 @@
-### bytom wallet
+### Wallet
 
 ```python
 #!/usr/bin/env python3
@@ -70,7 +70,42 @@ print(json.dumps(wallet.dumps(guid=True), indent=4, ensure_ascii=False))
 ```
 </details>
 
-### bytom core wallet
+### Balance Checker
+
+```python
+#!/usr/bin/env python3
+
+from pybytom.rpc import get_balance
+from pybytom.utils import is_address
+
+# Pay to Witness Public Key Hash Address
+P2WPKH_ADDRESS = "bm1q9ndylx02syfwd7npehfxz4lddhzqsve2fu6vc7"
+# Pay to Witness Script Hash Address
+P2WSH_ADDRESS = "bm1qul37cmn85j9m0f8wxglsfsj3jyl8w4g8hdw8wjsh4g8eqhg925xqheeud2"
+# Bytom asset id
+ASSET = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+# Bytom network
+NETWORK = "mainnet"
+
+# Checking both addresses
+assert is_address(address=P2WPKH_ADDRESS, network=NETWORK)
+assert is_address(address=P2WSH_ADDRESS, network=NETWORK)
+
+# Getting both address balances
+print("P2WPKH Address Balance:", get_balance(address=P2WPKH_ADDRESS, asset=ASSET, network=NETWORK))
+print("P2WSH Address Balance:", get_balance(address=P2WSH_ADDRESS, asset=ASSET, network=NETWORK))
+```
+
+<details>
+  <summary>Output</summary><br/>
+
+```shell script
+P2WPKH Address Balance: 1018088900
+P2WSH Address Balance: 100
+```
+</details>
+
+### Core Wallet
 
 ```python
 #!/usr/bin/env python3
@@ -124,7 +159,7 @@ Addresses For Change: True
 ```
 </details>
 
-### bytom signature
+### Signature
 
 ```python
 #!/usr/bin/env python3
@@ -154,7 +189,7 @@ Verified: True
 ```
 </details>
 
-### bytom transaction
+### Transaction
 
 ```python
 #!/usr/bin/env python3
@@ -239,7 +274,7 @@ Submitted Transaction Id: 9871c2fdf066c2506e152e388957c994ce34dac851a5752c11a8b3
 ```
 </details>
 
-### bytom normal transaction
+### Normal Transaction
 
 ```python
 #!/usr/bin/env python3
@@ -308,7 +343,7 @@ Submitted Bytom Blockchain Transaction Hash: 72868fe4134bb2e58c67e1c67a71c5bbed5
 ```
 </details>
 
-### bytom advanced transaction
+### Advanced Transaction
 
 ```python
 #!/usr/bin/env python3
@@ -389,6 +424,87 @@ Before Signing Advanced Transaction Signatures: []
 After Signed Advanced Transaction Signatures: [['efcb400b08eec8e263e18f449d0104ec04917baced977795660f75a12ee5b7bab16c4b5df4918388f5dec0a82f23564d0fc6aa9fee4ad0858117077b5b06330d'], ['004f39908afeedadc107d0deb6da2a250292bfbad1a94c3ae23de641a90cce32210c2ba549240752f4b503438b167331bfc311d3257c78f00ca4137acc83290d']]
 
 Submitted Bytom Blockchain Transaction Hash: 70c4af34a360a9e4e88d4bd77883df4ab381e67d9c7960919bb118cb4b91bafc
+```
+</details>
+
+### Pay to Public Key
+
+```python
+#!/usr/bin/env python3
+
+from pybytom.script import (
+    public_key_hash, p2pkh_program, p2wpkh_program, p2wpkh_address,
+)
+from pybytom.wallet.tools import get_program, get_address
+
+# Bytom network & Bytom public key
+NETWORK, PUBLIC_KEY = "mainnet", "5b5a06f6fbcb74b58ebb42293808fec6222234df6c97d7c1cff6d857a6024dc2"
+
+# Get public key hash
+public_key_hash = public_key_hash(public_key=PUBLIC_KEY)
+print("Public Key Hash:", public_key_hash)
+# Get Pay to Public Key Hash(P2PKH) program
+p2pkh_program = p2pkh_program(public_key_hash=public_key_hash)
+print("P2PKH Program:", p2pkh_program)
+# Get Pay to Witness Public Key Hash(P2WPKH) program
+p2wpkh_program = p2wpkh_program(public_key_hash=public_key_hash)
+assert get_program(public_key=PUBLIC_KEY) == p2wpkh_program
+print("P2WPKH Program:", p2wpkh_program)
+# Get Pay to Witness Public Key Hash(P2WPKH) address
+p2wpkh_address = p2wpkh_address(public_key_hash=public_key_hash, network=NETWORK)
+assert get_address(program=get_program(public_key=PUBLIC_KEY), network=NETWORK) == p2wpkh_address
+print("P2WPKH Address:", p2wpkh_address)
+```
+
+<details>
+  <summary>Output</summary><br/>
+
+```shell script
+Public Key Hash: 875240ba66646d900c59dd20d843351c2fcbeedc
+P2PKH Program: 76ab14875240ba66646d900c59dd20d843351c2fcbeedc88ae7cac
+P2WPKH Program: 0014875240ba66646d900c59dd20d843351c2fcbeedc
+P2WPKH Address: bm1qsafypwnxv3keqrzem5sdsse4rshuhmku7kpnxq
+```
+</details>
+
+### Pay to Script
+
+```python
+#!/usr/bin/env python3
+
+from pybytom.script import (
+    script_hash, p2sh_program, p2wsh_program, p2wsh_address
+)
+
+# Bytom network & Bytom contract program(bytecode)
+NETWORK, BYTECODE = "mainnet", "01642091ff7f525ff40874c4f47f0cab42e46e3bf53adad59adef9558ad1b6448" \
+                               "f22e220ac13c0bb1445423a641754182d53f0677cd4351a0e743e6f10b35122c3" \
+                               "d7ea01203a26da82ead15a80533a02696656b14b5dbfd84eb14790f2e1be5e9e4" \
+                               "5820eeb741f547a6416000000557aa888537a7cae7cac631f000000537acd9f69" \
+                               "72ae7cac00c0"
+
+# Get script hash
+script_hash = script_hash(bytecode=BYTECODE)
+print("Script Hash:", script_hash)
+# Get Pay to Script Hash(P2SH) program
+p2sh_program = p2sh_program(script_hash=script_hash)
+print("P2SH Program:", p2sh_program)
+# Get Pay to Witness Script Hash(P2SH) program
+p2wsh_program = p2wsh_program(script_hash=script_hash)
+print("P2WSH Program:", p2wsh_program)
+# Get Pay to Witness Script Hash(P2SH) address
+p2wsh_address = p2wsh_address(script_hash=script_hash, network=NETWORK)
+print("P2WSH Address:", p2wsh_address)
+```
+
+<details>
+  <summary>Output</summary><br/>
+
+```shell script
+Script Hash: e7e3ec6e67a48bb7a4ee323f04c251913e775507bb5c774a17aa0f905d05550c
+P2SH Program: 76aa20e7e3ec6e67a48bb7a4ee323f04c251913e775507bb5c774a17aa0f905d05550c8808ffffffffffffffff7c00c0
+P2WSH Program: 0020e7e3ec6e67a48bb7a4ee323f04c251913e775507bb5c774a17aa0f905d05550c
+P2WSH Address: bm1qul37cmn85j9m0f8wxglsfsj3jyl8w4g8hdw8wjsh4g8eqhg925xqheeud2
 ```
 </details>
 
