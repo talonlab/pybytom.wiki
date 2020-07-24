@@ -9,13 +9,13 @@ Python library with tools for Bytom blockchain.
 
 ## Installation
 
-PIP to install pybytom globally. For Linux sudo may be required.
+PIP to install `pybytom` globally. For Linux sudo may be required.
 
 ```
 $ pip install pybytom
 ```
 
-For specific version
+For specific version, see the [tags on this repository](https://github.com/meherett/pybytom/tags).
 
 ```
 $ pip install pybytom==1.0.0
@@ -23,7 +23,7 @@ $ pip install pybytom==1.0.0
 
 ## Development
 
-We welcome pull requests. To get started, just fork this repo, clone it locally, and run:
+We welcome pull requests. To get started, just fork this repository, clone it locally, and run:
 
 ```
 $ pip install -e .[tests] -r requirements.txt
